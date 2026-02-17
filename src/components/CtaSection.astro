@@ -1,0 +1,22 @@
+---
+interface Props {
+  guaranteeText: string;
+  buttonText: string;
+  stockMessage: string;
+}
+
+const { guaranteeText, buttonText, stockMessage } = Astro.props;
+---
+
+<section class="cta-section">
+  <div class="container">
+    <div class="guarantee-badge">
+      <i class="fas fa-shield-alt"></i>
+      <span>{guaranteeText}</span>
+    </div>
+    <button id="purchase-btn" class="blinking-btn">
+      <i class="fab fa-whatsapp"></i> {buttonText}
+    </button>
+    <p class="stock-warning">{stockMessage} <span id="stock-count">17</span> en stock</p>
+  </div>
+</section>

@@ -1,118 +1,115 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import HeroSection from "../components/HeroSection.astro";
+import ProductCatalog from "../components/ProductCatalog.astro";
+import CountdownSection from "../components/CountdownSection.astro";
+import TestimonialsSection from "../components/TestimonialsSection.astro";
+import CtaSection from "../components/CtaSection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+const benefits = [
+  { text: "Refuerza tu sistema inmunológico" },
+  { text: "Aumenta tu energía y vitalidad" },
+  { text: "Mejora la digestión y metabolismo" },
+  { text: "Reduce inflamaciones y dolores" },
+  { text: "100% ingredientes naturales" },
+];
+
+const products = [
+  {
+    name: "BioVital Original",
+    image: "https://images.pexels.com/photos/51929/medications-cure-tablets-pharmacy-51929.jpeg",
+    alt: "BioVital Original",
+    description: "Fórmula principal para energía y defensa diaria.",
+    price: "$49.99",
+  },
+  {
+    name: "BioVital Plus",
+    image: "https://images.pexels.com/photos/3683074/pexels-photo-3683074.jpeg",
+    alt: "BioVital Plus",
+    description: "Versión reforzada para apoyo digestivo y bienestar integral.",
+    price: "$59.99",
+  },
+  {
+    name: "BioVital Night",
+    image: "https://images.pexels.com/photos/208512/pexels-photo-208512.jpeg",
+    alt: "BioVital Night",
+    description: "Complemento nocturno para recuperación y descanso.",
+    price: "$44.99",
+  },
+];
+
+const testimonials = [
+  {
+    quote: "Después de solo 2 semanas usando BioVital, mis dolores articulares han disminuido significativamente. ¡Increíble!",
+    authorName: "Carlos M., 58 años",
+    authorImage: "https://randomuser.me/api/portraits/men/32.jpg",
+    authorAlt: "Cliente Carlos",
+  },
+  {
+    quote: "Nunca había tenido tanta energía. BioVital ha cambiado mi vida. ¡Lo recomiendo a todos!",
+    authorName: "Ana L., 42 años",
+    authorImage: "https://randomuser.me/api/portraits/women/44.jpg",
+    authorAlt: "Cliente Ana",
+  },
+  {
+    quote: "Mi digestión ha mejorado notablemente desde que empecé a tomar BioVital. ¡Funciona!",
+    authorName: "Roberto G., 35 años",
+    authorImage: "https://randomuser.me/api/portraits/men/75.jpg",
+    authorAlt: "Cliente Roberto",
+  },
+  {
+    quote: "Me siento más activo durante el día y con mejor ánimo en general.",
+    authorName: "Luisa P., 47 años",
+    authorImage: "https://randomuser.me/api/portraits/women/63.jpg",
+    authorAlt: "Cliente Luisa",
+  },
+];
 ---
 
 <Layout title="BioVital - Revolución en Salud Natural">
-	<header>
-        <div class="container">
-            <h1>Bio<span>Vital</span></h1>
-            <p class="subtitle">La solución natural que está revolucionando la salud</p>
-        </div>
-    </header>
+  <SiteHeader
+    brand="Bio"
+    highlight="Vital"
+    subtitle="La solución natural que está revolucionando la salud"
+  />
 
-    <main>
-        <section class="hero">
-            <div class="container">
-                <div class="hero-content">
-                    <div class="hero-text">
-                        <h2>¡Descubre el poder de la naturaleza en una cápsula!</h2>
-                        <p class="hero-description">BioVital combina los extractos más potentes de la Amazonía con tecnología moderna para ofrecerte resultados nunca antes vistos.</p>
-                        <ul class="benefits-list">
-                            <li><i class="fas fa-check-circle"></i> Refuerza tu sistema inmunológico</li>
-                            <li><i class="fas fa-check-circle"></i> Aumenta tu energía y vitalidad</li>
-                            <li><i class="fas fa-check-circle"></i> Mejora la digestión y metabolismo</li>
-                            <li><i class="fas fa-check-circle"></i> Reduce inflamaciones y dolores</li>
-                            <li><i class="fas fa-check-circle"></i> 100% ingredientes naturales</li>
-                        </ul>
-                    </div>
-                    <div class="hero-image">
-                        <img src="https://images.pexels.com/photos/51929/medications-cure-tablets-pharmacy-51929.jpeg" alt="BioVital" class="product-image">
-                        <div class="price-container">
-                            <p class="old-price">$99.99</p>
-                            <p class="new-price">$49.99</p>
-                            <p class="discount">¡50% DE DESCUENTO!</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <main>
+    <HeroSection
+      title="¡Descubre el poder de la naturaleza en una cápsula!"
+      description="BioVital combina los extractos más potentes de la Amazonía con tecnología moderna para ofrecerte resultados nunca antes vistos."
+      benefits={benefits}
+      featuredProduct={{
+        image: "https://images.pexels.com/photos/51929/medications-cure-tablets-pharmacy-51929.jpeg",
+        alt: "BioVital",
+        oldPrice: "$99.99",
+        newPrice: "$49.99",
+        discount: "¡50% DE DESCUENTO!",
+      }}
+    />
 
-        <section class="countdown-section">
-            <div class="container">
-                <h3>¡Oferta por tiempo limitado!</h3>
-                <div class="countdown-container">
-                    <div class="countdown-box">
-                        <span id="hours">24</span>
-                        <span>Horas</span>
-                    </div>
-                    <div class="countdown-box">
-                        <span id="minutes">00</span>
-                        <span>Minutos</span>
-                    </div>
-                    <div class="countdown-box">
-                        <span id="seconds">00</span>
-                        <span>Segundos</span>
-                    </div>
-                </div>
-                <p class="countdown-note">Esta oferta se reinicia cada 24 horas</p>
-            </div>
-        </section>
+    <ProductCatalog title="Nuestros productos" products={products} />
 
-        <section class="testimonials">
-            <div class="container">
-                <h3>Lo que dicen nuestros clientes</h3>
-                <div class="testimonial-grid">
-                    <div class="testimonial-card">
-                        <div class="testimonial-content">
-                            <p>"Después de solo 2 semanas usando BioVital, mis dolores articulares han disminuido significativamente. ¡Increíble!"</p>
-                            <div class="testimonial-author">
-                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente 1">
-                                <span>Carlos M., 58 años</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-card">
-                        <div class="testimonial-content">
-                            <p>"Nunca había tenido tanta energía. BioVital ha cambiado mi vida. ¡Lo recomiendo a todos!"</p>
-                            <div class="testimonial-author">
-                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente 2">
-                                <span>Ana L., 42 años</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-card">
-                        <div class="testimonial-content">
-                            <p>"Mi digestión ha mejorado notablemente desde que empecé a tomar BioVital. ¡Funciona!"</p>
-                            <div class="testimonial-author">
-                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente 3">
-                                <span>Roberto G., 35 años</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <CountdownSection
+      title="¡Oferta por tiempo limitado!"
+      note="Esta oferta se reinicia cada 24 horas"
+    />
 
-        <section class="cta-section">
-            <div class="container">
-                <div class="guarantee-badge">
-                    <i class="fas fa-shield-alt"></i>
-                    <span>Garantía de 60 días - 100% satisfacción o tu dinero de vuelta</span>
-                </div>
-                <button id="purchase-btn" class="blinking-btn">
-                    <i class="fab fa-whatsapp"></i> ¡COMPRA AHORA!
-                </button>
-                <p class="stock-warning">¡Últimas unidades disponibles! Solo quedan <span id="stock-count">17</span> en stock</p>
-            </div>
-        </section>
-    </main>
+    <TestimonialsSection
+      title="Lo que dicen nuestros clientes"
+      testimonials={testimonials}
+    />
 
-    <footer>
-        <div class="container">
-            <p>© 2024 BioVital. Todos los derechos reservados.</p>
-            <p class="disclaimer">*Los resultados pueden variar de persona a persona. Este producto no pretende diagnosticar, tratar, curar o prevenir ninguna enfermedad. Consulte a su médico antes de comenzar cualquier suplemento.</p>
-        </div>
-    </footer>
+    <CtaSection
+      guaranteeText="Garantía de 60 días - 100% satisfacción o tu dinero de vuelta"
+      buttonText="¡COMPRA AHORA!"
+      stockMessage="¡Últimas unidades disponibles! Solo quedan"
+    />
+  </main>
 
-    <script src="script.js"></script>
-</Layout>	
+  <SiteFooter
+    copyright="© 2024 BioVital. Todos los derechos reservados."
+    disclaimer="*Los resultados pueden variar de persona a persona. Este producto no pretende diagnosticar, tratar, curar o prevenir ninguna enfermedad. Consulte a su médico antes de comenzar cualquier suplemento."
+  />
+</Layout>

@@ -1,0 +1,34 @@
+---
+interface Testimonial {
+  quote: string;
+  authorName: string;
+  authorImage: string;
+  authorAlt: string;
+}
+
+interface Props {
+  title: string;
+  testimonials: Testimonial[];
+}
+
+const { title, testimonials } = Astro.props;
+---
+
+<section class="testimonials">
+  <div class="container">
+    <h3>{title}</h3>
+    <div class="testimonial-grid">
+      {testimonials.map((testimonial) => (
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <p>{testimonial.quote}</p>
+            <div class="testimonial-author">
+              <img src={testimonial.authorImage} alt={testimonial.authorAlt} />
+              <span>{testimonial.authorName}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
