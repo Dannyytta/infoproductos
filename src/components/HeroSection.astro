@@ -1,0 +1,46 @@
+---
+interface Benefit {
+  text: string;
+}
+
+interface FeaturedProduct {
+  image: string;
+  alt: string;
+  oldPrice: string;
+  newPrice: string;
+  discount: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  benefits: Benefit[];
+  featuredProduct: FeaturedProduct;
+}
+
+const { title, description, benefits, featuredProduct } = Astro.props;
+---
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h2>{title}</h2>
+        <p class="hero-description">{description}</p>
+        <ul class="benefits-list">
+          {benefits.map((benefit) => (
+            <li><i class="fas fa-check-circle"></i> {benefit.text}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="hero-image">
+        <img src={featuredProduct.image} alt={featuredProduct.alt} class="product-image" />
+        <div class="price-container">
+          <p class="old-price">{featuredProduct.oldPrice}</p>
+          <p class="new-price">{featuredProduct.newPrice}</p>
+          <p class="discount">{featuredProduct.discount}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

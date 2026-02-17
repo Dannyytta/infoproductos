@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+  note: string;
+}
+
+const { title, note } = Astro.props;
+---
+
+<section class="countdown-section">
+  <div class="container">
+    <h3>{title}</h3>
+    <div class="countdown-container">
+      <div class="countdown-box">
+        <span id="hours">24</span>
+        <span>Horas</span>
+      </div>
+      <div class="countdown-box">
+        <span id="minutes">00</span>
+        <span>Minutos</span>
+      </div>
+      <div class="countdown-box">
+        <span id="seconds">00</span>
+        <span>Segundos</span>
+      </div>
+    </div>
+    <p class="countdown-note">{note}</p>
+  </div>
+</section>

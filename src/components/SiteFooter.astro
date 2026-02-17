@@ -1,0 +1,15 @@
+---
+interface Props {
+  copyright: string;
+  disclaimer: string;
+}
+
+const { copyright, disclaimer } = Astro.props;
+---
+
+<footer>
+  <div class="container">
+    <p>{copyright}</p>
+    <p class="disclaimer">{disclaimer}</p>
+  </div>
+</footer>

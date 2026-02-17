@@ -145,6 +145,53 @@ header h1 span {
     font-weight: bold;
 }
 
+
+
+/* Products */
+.products {
+    padding: 40px 0;
+}
+
+.products h3 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    color: var(--light-color);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.product-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.catalog-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 14px;
+}
+
+.product-card h4 {
+    color: var(--light-color);
+    margin-bottom: 8px;
+}
+
+.product-price {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
 /* Countdown Section */
 .countdown-section {
     background: rgba(157, 80, 187, 0.1);
@@ -206,7 +253,7 @@ header h1 span {
 
 .testimonial-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 30px;
 }
 
@@ -332,6 +379,12 @@ footer {
 }
 
 /* Responsive Design */
+@media (max-width: 1024px) {
+    .products-grid, .testimonial-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 768px) {
     .hero-content {
         flex-direction: column;
@@ -374,6 +427,10 @@ footer {
     
     .hero h2 {
         font-size: 1.5rem;
+    }
+
+    .products-grid, .testimonial-grid {
+        grid-template-columns: 1fr;
     }
     
     .countdown-container {

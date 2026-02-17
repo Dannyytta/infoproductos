@@ -1,0 +1,16 @@
+---
+interface Props {
+  brand: string;
+  highlight: string;
+  subtitle: string;
+}
+
+const { brand, highlight, subtitle } = Astro.props;
+---
+
+<header>
+  <div class="container">
+    <h1>{brand}<span>{highlight}</span></h1>
+    <p class="subtitle">{subtitle}</p>
+  </div>
+</header>
