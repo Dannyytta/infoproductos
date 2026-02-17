@@ -1,17 +1,118 @@
 ---
-
+import Layout from "../layouts/Layout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="BioVital - Revolución en Salud Natural">
+	<header>
+        <div class="container">
+            <h1>Bio<span>Vital</span></h1>
+            <p class="subtitle">La solución natural que está revolucionando la salud</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h2>¡Descubre el poder de la naturaleza en una cápsula!</h2>
+                        <p class="hero-description">BioVital combina los extractos más potentes de la Amazonía con tecnología moderna para ofrecerte resultados nunca antes vistos.</p>
+                        <ul class="benefits-list">
+                            <li><i class="fas fa-check-circle"></i> Refuerza tu sistema inmunológico</li>
+                            <li><i class="fas fa-check-circle"></i> Aumenta tu energía y vitalidad</li>
+                            <li><i class="fas fa-check-circle"></i> Mejora la digestión y metabolismo</li>
+                            <li><i class="fas fa-check-circle"></i> Reduce inflamaciones y dolores</li>
+                            <li><i class="fas fa-check-circle"></i> 100% ingredientes naturales</li>
+                        </ul>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.pexels.com/photos/51929/medications-cure-tablets-pharmacy-51929.jpeg" alt="BioVital" class="product-image">
+                        <div class="price-container">
+                            <p class="old-price">$99.99</p>
+                            <p class="new-price">$49.99</p>
+                            <p class="discount">¡50% DE DESCUENTO!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="countdown-section">
+            <div class="container">
+                <h3>¡Oferta por tiempo limitado!</h3>
+                <div class="countdown-container">
+                    <div class="countdown-box">
+                        <span id="hours">24</span>
+                        <span>Horas</span>
+                    </div>
+                    <div class="countdown-box">
+                        <span id="minutes">00</span>
+                        <span>Minutos</span>
+                    </div>
+                    <div class="countdown-box">
+                        <span id="seconds">00</span>
+                        <span>Segundos</span>
+                    </div>
+                </div>
+                <p class="countdown-note">Esta oferta se reinicia cada 24 horas</p>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="container">
+                <h3>Lo que dicen nuestros clientes</h3>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"Después de solo 2 semanas usando BioVital, mis dolores articulares han disminuido significativamente. ¡Increíble!"</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente 1">
+                                <span>Carlos M., 58 años</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"Nunca había tenido tanta energía. BioVital ha cambiado mi vida. ¡Lo recomiendo a todos!"</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente 2">
+                                <span>Ana L., 42 años</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"Mi digestión ha mejorado notablemente desde que empecé a tomar BioVital. ¡Funciona!"</p>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Cliente 3">
+                                <span>Roberto G., 35 años</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <div class="guarantee-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Garantía de 60 días - 100% satisfacción o tu dinero de vuelta</span>
+                </div>
+                <button id="purchase-btn" class="blinking-btn">
+                    <i class="fab fa-whatsapp"></i> ¡COMPRA AHORA!
+                </button>
+                <p class="stock-warning">¡Últimas unidades disponibles! Solo quedan <span id="stock-count">17</span> en stock</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 BioVital. Todos los derechos reservados.</p>
+            <p class="disclaimer">*Los resultados pueden variar de persona a persona. Este producto no pretende diagnosticar, tratar, curar o prevenir ninguna enfermedad. Consulte a su médico antes de comenzar cualquier suplemento.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</Layout>	
